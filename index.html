@@ -96,11 +96,12 @@ footer{margin-top:50px;color:var(--muted);font-size:13px}
   <input id="importFile" type="file" accept="application/json" class="hidden">
   <button id="resetBtn" type="button">پاک‌کردن تیک‌ها</button>
   <span id="dbStatus" class="badge" role="status">ذخیره در همین مرورگر</span>
+  <button id="dbConnectBtn" type="button" class="hidden">اتصال به دیتابیس تیم</button>
 </section>
 
 <div class="callout">
   <strong>نکته مهم درباره تیک‌ها:</strong>
-  تیک‌ها اول در همین مرورگر ذخیره می‌شوند تا هیچ پیشرفتی گم نشود. کد همگام‌سازی با دیتابیس هم داخل صفحه آماده است؛ بعد از اتصال دیتابیس، تیک هر نفر برای بقیه تیم هم دیده می‌شود و وضعیت اتصال بالای صفحه نمایش داده خواهد شد. دکمه‌های خروجی و ورود پیشرفت برای پشتیبان دستی هستند.
+  تیک‌ها اول در همین مرورگر ذخیره می‌شوند تا هیچ پیشرفتی گم نشود. همگام‌سازی با دیتابیس تیم هم به صفحه وصل می‌شود؛ با رمز تیم، تیک هر نفر برای بقیه هم دیده می‌شود و وضعیت اتصال بالای صفحه نمایش داده می‌شود. دکمه‌های خروجی و ورود پیشرفت برای پشتیبان دستی هستند.
 </div>
 
 <section id="production">
@@ -379,45 +380,60 @@ importFile.addEventListener("change",async()=>{
 });
 updateProgress();
 
-/* Shared progress database (Cloudflare Worker + D1).
-   Fill progressApiUrl after the Worker is deployed, e.g.
-   "https://youtube-plan-progress.<account>.workers.dev".
-   Until then, progress is safely kept in localStorage only. */
-const progressApiUrl="";
+/* Shared progress database (Supabase Postgres via RPC functions).
+   Fill supabaseUrl and supabaseAnonKey after the project is created.
+   The anon/publishable key is browser-safe: direct table access is closed,
+   and the RPC functions additionally require the shared team password.
+   Until configured, progress is safely kept in localStorage only. */
+const supabaseUrl="https://wzpuufeushmxxdhvvoeb.supabase.co";
+const supabaseAnonKey="sb_publishable_RrUptDHZRQXJq72wUufU1Q_EaZR2zEw";
 const teamPasswordKey="youtube-30-day-team-password";
 let remoteSaveTimer=null;
 let remoteSaving=false;
 let remoteDirty=false;
+function dbConfigured(){return Boolean(supabaseUrl&&supabaseAnonKey)}
 function setDbStatus(text,ok){
   const el=document.getElementById("dbStatus");
   if(!el)return;
   el.textContent=text;
   el.className="badge"+(ok?" green":"");
+  const btn=document.getElementById("dbConnectBtn");
+  if(btn)btn.classList.toggle("hidden",!(dbConfigured()&&!localStorage.getItem(teamPasswordKey)));
 }
 function applyStateToBoxes(){
   document.querySelectorAll(".episode input[type=checkbox]").forEach(b=>b.checked=!!state[b.dataset.id]);
   updateProgress();
 }
-async function remoteRequest(path,options={}){
-  const headers={"Content-Type":"application/json",...(options.headers||{})};
-  const password=localStorage.getItem(teamPasswordKey);
-  if(password)headers["X-Team-Password"]=password;
-  let response=await fetch(progressApiUrl+path,{...options,headers});
-  if(response.status===401){
-    const entered=prompt("رمز تیم را وارد کنید تا تیک‌ها در دیتابیس ذخیره شوند:");
-    if(entered){
-      localStorage.setItem(teamPasswordKey,entered);
-      headers["X-Team-Password"]=entered;
-      response=await fetch(progressApiUrl+path,{...options,headers});
-    }
+async function supabaseRpc(name,args){
+  const response=await fetch(supabaseUrl+"/rest/v1/rpc/"+name,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "apikey":supabaseAnonKey,
+      "Authorization":"Bearer "+supabaseAnonKey
+    },
+    body:JSON.stringify(args)
+  });
+  const data=await response.json().catch(()=>null);
+  if(!response.ok){
+    const error=new Error((data&&data.message)||("database "+response.status));
+    error.status=response.status;
+    throw error;
   }
-  if(!response.ok)throw new Error("database "+response.status);
-  return response.json();
+  return data;
 }
-async function loadRemoteProgress(){
-  if(!progressApiUrl)return;
+function askTeamPassword(){
+  const entered=prompt("رمز تیم را وارد کنید تا تیک‌ها با دیتابیس همگام شوند:");
+  if(entered)localStorage.setItem(teamPasswordKey,entered.trim());
+  return entered?entered.trim():null;
+}
+async function loadRemoteProgress(askIfMissing=false){
+  if(!dbConfigured())return;
+  let password=localStorage.getItem(teamPasswordKey);
+  if(!password&&askIfMissing)password=askTeamPassword();
+  if(!password){setDbStatus("برای دیدن تیک‌های تیم، به دیتابیس وصل شوید",false);return}
   try{
-    const data=await remoteRequest("/progress",{method:"GET"});
+    const data=await supabaseRpc("get_progress",{p_password:password});
     if(data&&data.state&&typeof data.state==="object"&&!Array.isArray(data.state)){
       state=data.state;
       localStorage.setItem(storageKey,JSON.stringify(state));
@@ -425,36 +441,50 @@ async function loadRemoteProgress(){
     }
     setDbStatus("همگام با دیتابیس تیم",true);
   }catch(e){
-    setDbStatus("دیتابیس در دسترس نیست؛ ذخیره محلی فعال است",false);
+    if(e.status===401||e.status===403){
+      localStorage.removeItem(teamPasswordKey);
+      setDbStatus("رمز تیم درست نیست؛ دوباره وصل شوید",false);
+    }else{
+      setDbStatus("دیتابیس در دسترس نیست؛ ذخیره محلی فعال است",false);
+    }
   }
 }
 function scheduleRemoteSave(){
-  if(!progressApiUrl)return;
+  if(!dbConfigured())return;
   remoteDirty=true;
   clearTimeout(remoteSaveTimer);
   remoteSaveTimer=setTimeout(saveRemoteProgress,600);
 }
 async function saveRemoteProgress(){
-  if(!progressApiUrl||remoteSaving||!remoteDirty)return;
+  if(!dbConfigured()||remoteSaving||!remoteDirty)return;
+  let password=localStorage.getItem(teamPasswordKey);
+  if(!password)password=askTeamPassword();
+  if(!password){setDbStatus("تیک در همین مرورگر ذخیره شد؛ دیتابیس وصل نیست",false);return}
   remoteSaving=true;
   remoteDirty=false;
   setDbStatus("در حال ذخیره در دیتابیس…",false);
   try{
-    await remoteRequest("/progress",{method:"PUT",body:JSON.stringify({state})});
+    await supabaseRpc("set_progress",{p_password:password,p_state:state});
     setDbStatus("در دیتابیس تیم ذخیره شد",true);
   }catch(e){
     remoteDirty=true;
-    setDbStatus("ذخیره دیتابیس ناموفق؛ نسخه محلی نگه داشته شد",false);
+    if(e.status===401||e.status===403){
+      localStorage.removeItem(teamPasswordKey);
+      setDbStatus("رمز تیم درست نیست؛ تیک فقط محلی ذخیره شد",false);
+    }else{
+      setDbStatus("ذخیره دیتابیس ناموفق؛ نسخه محلی نگه داشته شد",false);
+    }
   }finally{
     remoteSaving=false;
-    if(remoteDirty)scheduleRemoteSave();
+    if(remoteDirty&&localStorage.getItem(teamPasswordKey))scheduleRemoteSave();
   }
 }
-if(progressApiUrl){
-  loadRemoteProgress();
-  setInterval(()=>{if(!remoteDirty&&!remoteSaving)loadRemoteProgress()},15000);
+document.getElementById("dbConnectBtn").addEventListener("click",()=>loadRemoteProgress(true));
+if(dbConfigured()){
+  loadRemoteProgress(false);
+  setInterval(()=>{if(!remoteDirty&&!remoteSaving&&localStorage.getItem(teamPasswordKey))loadRemoteProgress(false)},15000);
   document.addEventListener("visibilitychange",()=>{
-    if(document.visibilityState==="visible"&&!remoteDirty&&!remoteSaving)loadRemoteProgress();
+    if(document.visibilityState==="visible"&&!remoteDirty&&!remoteSaving&&localStorage.getItem(teamPasswordKey))loadRemoteProgress(false);
   });
 }
 </script>
