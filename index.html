@@ -33,7 +33,7 @@ p{margin:8px 0}.muted{color:var(--muted)}.small{font-size:13px}
 .progressWrap{background:#0b0e14;border:1px solid var(--line);border-radius:999px;height:14px;overflow:hidden}
 .progressBar{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--yellow));transition:width .25s}
 .toolbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px;margin:22px 0;border:1px solid var(--line);border-radius:18px;background:rgba(15,17,23,.92);backdrop-filter:blur(12px)}
-button,select,input[type=search]{font:inherit;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);padding:8px 13px}
+button,select,input[type=search],input[type=password]{font:inherit;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);padding:8px 13px}
 button{cursor:pointer}button:hover{border-color:var(--yellow)}
 input[type=search]{min-width:210px}
 .episodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -96,6 +96,7 @@ footer{margin-top:50px;color:var(--muted);font-size:13px}
   <input id="importFile" type="file" accept="application/json" class="hidden">
   <button id="resetBtn" type="button">پاک‌کردن تیک‌ها</button>
   <span id="dbStatus" class="badge" role="status">ذخیره در همین مرورگر</span>
+  <input id="dbPassword" type="password" class="hidden" placeholder="رمز تیم" autocomplete="current-password" aria-label="رمز تیم">
   <button id="dbConnectBtn" type="button" class="hidden">اتصال به دیتابیس تیم</button>
 </section>
 
@@ -397,8 +398,11 @@ function setDbStatus(text,ok){
   if(!el)return;
   el.textContent=text;
   el.className="badge"+(ok?" green":"");
+  const needsPassword=dbConfigured()&&!localStorage.getItem(teamPasswordKey);
   const btn=document.getElementById("dbConnectBtn");
-  if(btn)btn.classList.toggle("hidden",!(dbConfigured()&&!localStorage.getItem(teamPasswordKey)));
+  if(btn)btn.classList.toggle("hidden",!needsPassword);
+  const field=document.getElementById("dbPassword");
+  if(field)field.classList.toggle("hidden",!needsPassword);
 }
 function applyStateToBoxes(){
   document.querySelectorAll(".episode input[type=checkbox]").forEach(b=>b.checked=!!state[b.dataset.id]);
@@ -422,24 +426,33 @@ async function supabaseRpc(name,args){
   }
   return data;
 }
-function askTeamPassword(){
-  const entered=prompt("رمز تیم را وارد کنید تا تیک‌ها با دیتابیس همگام شوند:");
-  if(entered)localStorage.setItem(teamPasswordKey,entered.trim());
-  return entered?entered.trim():null;
+function readTeamPasswordField(){
+  const field=document.getElementById("dbPassword");
+  const entered=field?field.value.trim():"";
+  if(entered){
+    localStorage.setItem(teamPasswordKey,entered);
+    field.value="";
+  }
+  return entered||null;
+}
+function focusTeamPasswordField(){
+  const field=document.getElementById("dbPassword");
+  if(field){field.classList.remove("hidden");field.focus()}
 }
 async function loadRemoteProgress(askIfMissing=false){
   if(!dbConfigured())return;
   let password=localStorage.getItem(teamPasswordKey);
-  if(!password&&askIfMissing)password=askTeamPassword();
-  if(!password){setDbStatus("برای دیدن تیک‌های تیم، به دیتابیس وصل شوید",false);return}
+  if(!password&&askIfMissing)password=readTeamPasswordField();
+  if(!password){setDbStatus("رمز تیم را وارد کنید و «اتصال به دیتابیس تیم» را بزنید",false);focusTeamPasswordField();return}
   try{
     const data=await supabaseRpc("get_progress",{p_password:password});
     if(data&&data.state&&typeof data.state==="object"&&!Array.isArray(data.state)){
-      state=data.state;
+      state=remoteDirty?{...data.state,...state}:data.state;
       localStorage.setItem(storageKey,JSON.stringify(state));
       applyStateToBoxes();
     }
     setDbStatus("همگام با دیتابیس تیم",true);
+    if(remoteDirty)scheduleRemoteSave();
   }catch(e){
     if(e.status===401||e.status===403){
       localStorage.removeItem(teamPasswordKey);
@@ -458,8 +471,12 @@ function scheduleRemoteSave(){
 async function saveRemoteProgress(){
   if(!dbConfigured()||remoteSaving||!remoteDirty)return;
   let password=localStorage.getItem(teamPasswordKey);
-  if(!password)password=askTeamPassword();
-  if(!password){setDbStatus("تیک در همین مرورگر ذخیره شد؛ دیتابیس وصل نیست",false);return}
+  if(!password)password=readTeamPasswordField();
+  if(!password){
+    setDbStatus("تیک در همین مرورگر ذخیره شد؛ برای همگام‌سازی رمز تیم را وارد کنید",false);
+    focusTeamPasswordField();
+    return;
+  }
   remoteSaving=true;
   remoteDirty=false;
   setDbStatus("در حال ذخیره در دیتابیس…",false);
@@ -480,6 +497,9 @@ async function saveRemoteProgress(){
   }
 }
 document.getElementById("dbConnectBtn").addEventListener("click",()=>loadRemoteProgress(true));
+document.getElementById("dbPassword").addEventListener("keydown",e=>{
+  if(e.key==="Enter")loadRemoteProgress(true);
+});
 if(dbConfigured()){
   loadRemoteProgress(false);
   setInterval(()=>{if(!remoteDirty&&!remoteSaving&&localStorage.getItem(teamPasswordKey))loadRemoteProgress(false)},15000);
