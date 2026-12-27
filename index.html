@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>پلن ۳۰ روزه دو کانال یوتیوب | Henry, Otto & Ava</title>
 <meta name="description" content="برنامه ۳۰ روزه کانال کمدی انیمیشنی و کانال تحول DIY و طراحی، همراه چک‌لیست مراحل تولید هر قسمت.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <style>
 :root{
   --bg:#0f1117;--panel:#171b25;--panel2:#1d2331;--text:#f2f4f8;--muted:#aab3c5;
@@ -13,7 +15,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(900px 500px at 85% -5%,#26365f 0,transparent 55%),radial-gradient(800px 450px at 0 10%,#3a2440 0,transparent 50%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+body{margin:0;background:radial-gradient(900px 500px at 85% -5%,#26365f 0,transparent 55%),radial-gradient(800px 450px at 0 10%,#3a2440 0,transparent 50%),var(--bg);color:var(--text);font-family:"Vazirmatn",Tahoma,Arial,sans-serif;line-height:1.9}
 a{color:var(--blue)}
 .wrap{max-width:1180px;margin:auto;padding:28px 18px 70px}
 .hero{padding:34px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(29,35,49,.96),rgba(20,24,35,.92));box-shadow:var(--shadow)}
@@ -39,7 +41,7 @@ input[type=search]{min-width:210px}
 .episode.done{border-color:#2f7a45;background:linear-gradient(160deg,rgba(23,61,37,.55),rgba(23,27,37,.96))}
 .epTop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .day{font-weight:800;color:var(--yellow);white-space:nowrap}
-.title{direction:ltr;text-align:left;font-family:Arial,sans-serif;font-size:20px;font-weight:800;line-height:1.35;color:#fff}
+.title{direction:ltr;text-align:left;font-family:"Vazirmatn",Arial,sans-serif;font-size:20px;font-weight:800;line-height:1.35;color:#fff}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
 .hook{border-inline-start:4px solid var(--yellow);padding-inline-start:12px;color:#fff}
 .steps{margin:4px 0;padding-inline-start:22px;color:var(--muted)}
@@ -93,11 +95,12 @@ footer{margin-top:50px;color:var(--muted);font-size:13px}
   <button id="importBtn" type="button">ورود پیشرفت</button>
   <input id="importFile" type="file" accept="application/json" class="hidden">
   <button id="resetBtn" type="button">پاک‌کردن تیک‌ها</button>
+  <span id="dbStatus" class="badge" role="status">ذخیره در همین مرورگر</span>
 </section>
 
 <div class="callout">
   <strong>نکته مهم درباره تیک‌ها:</strong>
-  این فایل یک صفحه ثابت است و تیک‌ها با <code>localStorage</code> در همان مرورگر ذخیره می‌شوند. اگر روی GitHub Pages منتشر شود، هر نفر تیک‌های خودش را می‌بیند و تیک‌ها بین اعضای تیم خودکار همگام نمی‌شوند. برای همگام‌سازی تیمی باید بعداً یک بک‌اند کوچک، دیتابیس یا فضای تعاملی Muse به آن وصل شود. دکمه‌های خروجی و ورود پیشرفت برای انتقال دستی وضعیت بین دستگاه‌ها هستند.
+  تیک‌ها اول در همین مرورگر ذخیره می‌شوند تا هیچ پیشرفتی گم نشود. کد همگام‌سازی با دیتابیس هم داخل صفحه آماده است؛ بعد از اتصال دیتابیس، تیک هر نفر برای بقیه تیم هم دیده می‌شود و وضعیت اتصال بالای صفحه نمایش داده خواهد شد. دکمه‌های خروجی و ورود پیشرفت برای پشتیبان دستی هستند.
 </div>
 
 <section id="production">
@@ -203,7 +206,8 @@ footer{margin-top:50px;color:var(--muted);font-size:13px}
 </section>
 
 <footer>
-ساخته‌شده برای Henry، Otto و Ava • برنامه ۳۰ روزه دو کانال یوتیوب • تیک‌ها در مرورگر همین دستگاه ذخیره می‌شوند.
+ساخته‌شده برای Henry، Otto و Ava • برنامه ۳۰ روزه دو کانال یوتیوب<br>
+فونت <strong>وزیرمتن</strong>، به یاد <strong>صابر راستی‌کردار</strong>
 </footer>
 </main>
 
@@ -283,7 +287,7 @@ let state={};
 try{state=JSON.parse(localStorage.getItem(storageKey)||"{}")}catch(e){state={}}
 
 function faNum(n){return Number(n).toLocaleString("fa-IR")}
-function save(){localStorage.setItem(storageKey,JSON.stringify(state));updateProgress()}
+function save(){localStorage.setItem(storageKey,JSON.stringify(state));updateProgress();scheduleRemoteSave()}
 function episodeHTML(ep,channel,stages){
   const checks=stages.map((stage,i)=>{
     const id=`ch${channel}-d${ep.d}-s${i}`;
@@ -346,9 +350,9 @@ document.getElementById("search").addEventListener("input",applyFilter);
 document.getElementById("filter").addEventListener("change",applyFilter);
 document.getElementById("resetBtn").addEventListener("click",()=>{
   if(confirm("همه تیک‌های پیشرفت پاک شوند؟")){
-    state={};localStorage.removeItem(storageKey);
+    state={};
     document.querySelectorAll(".episode input[type=checkbox]").forEach(b=>b.checked=false);
-    updateProgress();
+    save();
   }
 });
 document.getElementById("exportBtn").addEventListener("click",()=>{
@@ -374,6 +378,85 @@ importFile.addEventListener("change",async()=>{
   importFile.value="";
 });
 updateProgress();
+
+/* Shared progress database (Cloudflare Worker + D1).
+   Fill progressApiUrl after the Worker is deployed, e.g.
+   "https://youtube-plan-progress.<account>.workers.dev".
+   Until then, progress is safely kept in localStorage only. */
+const progressApiUrl="";
+const teamPasswordKey="youtube-30-day-team-password";
+let remoteSaveTimer=null;
+let remoteSaving=false;
+let remoteDirty=false;
+function setDbStatus(text,ok){
+  const el=document.getElementById("dbStatus");
+  if(!el)return;
+  el.textContent=text;
+  el.className="badge"+(ok?" green":"");
+}
+function applyStateToBoxes(){
+  document.querySelectorAll(".episode input[type=checkbox]").forEach(b=>b.checked=!!state[b.dataset.id]);
+  updateProgress();
+}
+async function remoteRequest(path,options={}){
+  const headers={"Content-Type":"application/json",...(options.headers||{})};
+  const password=localStorage.getItem(teamPasswordKey);
+  if(password)headers["X-Team-Password"]=password;
+  let response=await fetch(progressApiUrl+path,{...options,headers});
+  if(response.status===401){
+    const entered=prompt("رمز تیم را وارد کنید تا تیک‌ها در دیتابیس ذخیره شوند:");
+    if(entered){
+      localStorage.setItem(teamPasswordKey,entered);
+      headers["X-Team-Password"]=entered;
+      response=await fetch(progressApiUrl+path,{...options,headers});
+    }
+  }
+  if(!response.ok)throw new Error("database "+response.status);
+  return response.json();
+}
+async function loadRemoteProgress(){
+  if(!progressApiUrl)return;
+  try{
+    const data=await remoteRequest("/progress",{method:"GET"});
+    if(data&&data.state&&typeof data.state==="object"&&!Array.isArray(data.state)){
+      state=data.state;
+      localStorage.setItem(storageKey,JSON.stringify(state));
+      applyStateToBoxes();
+    }
+    setDbStatus("همگام با دیتابیس تیم",true);
+  }catch(e){
+    setDbStatus("دیتابیس در دسترس نیست؛ ذخیره محلی فعال است",false);
+  }
+}
+function scheduleRemoteSave(){
+  if(!progressApiUrl)return;
+  remoteDirty=true;
+  clearTimeout(remoteSaveTimer);
+  remoteSaveTimer=setTimeout(saveRemoteProgress,600);
+}
+async function saveRemoteProgress(){
+  if(!progressApiUrl||remoteSaving||!remoteDirty)return;
+  remoteSaving=true;
+  remoteDirty=false;
+  setDbStatus("در حال ذخیره در دیتابیس…",false);
+  try{
+    await remoteRequest("/progress",{method:"PUT",body:JSON.stringify({state})});
+    setDbStatus("در دیتابیس تیم ذخیره شد",true);
+  }catch(e){
+    remoteDirty=true;
+    setDbStatus("ذخیره دیتابیس ناموفق؛ نسخه محلی نگه داشته شد",false);
+  }finally{
+    remoteSaving=false;
+    if(remoteDirty)scheduleRemoteSave();
+  }
+}
+if(progressApiUrl){
+  loadRemoteProgress();
+  setInterval(()=>{if(!remoteDirty&&!remoteSaving)loadRemoteProgress()},15000);
+  document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState==="visible"&&!remoteDirty&&!remoteSaving)loadRemoteProgress();
+  });
+}
 </script>
 </body>
 </html>
