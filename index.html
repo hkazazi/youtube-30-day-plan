@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پلن ۳۰ روزه دو کانال یوتیوب | Henry, Otto & Ava</title>
+<meta name="description" content="برنامه ۳۰ روزه کانال کمدی انیمیشنی و کانال تحول DIY و طراحی، همراه چک‌لیست مراحل تولید هر قسمت.">
+<style>
+:root{
+  --bg:#0f1117;--panel:#171b25;--panel2:#1d2331;--text:#f2f4f8;--muted:#aab3c5;
+  --line:#2b3346;--yellow:#ffd166;--blue:#7cc7ff;--green:#52d273;--pink:#ff8fab;
+  --radius:18px;--shadow:0 14px 40px rgba(0,0,0,.28)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 85% -5%,#26365f 0,transparent 55%),radial-gradient(800px 450px at 0 10%,#3a2440 0,transparent 50%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:auto;padding:28px 18px 70px}
+.hero{padding:34px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(29,35,49,.96),rgba(20,24,35,.92));box-shadow:var(--shadow)}
+.eyebrow{color:var(--yellow);font-weight:700;font-size:14px}
+h1{font-size:clamp(28px,5vw,52px);line-height:1.35;margin:8px 0}
+h2{font-size:clamp(23px,3vw,34px);line-height:1.5;margin:44px 0 14px}
+h3{font-size:20px;margin:24px 0 8px;color:var(--yellow)}
+p{margin:8px 0}.muted{color:var(--muted)}.small{font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card,.episode{background:rgba(23,27,37,.94);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 8px 26px rgba(0,0,0,.18)}
+.card strong{color:#fff}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;background:#26314a;color:#dbeafe;font-size:12px;margin-inline-end:6px}
+.badge.yellow{background:#4a3a12;color:#ffe29a}.badge.green{background:#173d25;color:#a7f3c0}.badge.pink{background:#472334;color:#ffc2d1}
+.progressWrap{background:#0b0e14;border:1px solid var(--line);border-radius:999px;height:14px;overflow:hidden}
+.progressBar{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--yellow));transition:width .25s}
+.toolbar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px;margin:22px 0;border:1px solid var(--line);border-radius:18px;background:rgba(15,17,23,.92);backdrop-filter:blur(12px)}
+button,select,input[type=search]{font:inherit;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);padding:8px 13px}
+button{cursor:pointer}button:hover{border-color:var(--yellow)}
+input[type=search]{min-width:210px}
+.episodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.episode{display:flex;flex-direction:column;gap:8px}
+.episode.done{border-color:#2f7a45;background:linear-gradient(160deg,rgba(23,61,37,.55),rgba(23,27,37,.96))}
+.epTop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.day{font-weight:800;color:var(--yellow);white-space:nowrap}
+.title{direction:ltr;text-align:left;font-family:Arial,sans-serif;font-size:20px;font-weight:800;line-height:1.35;color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.hook{border-inline-start:4px solid var(--yellow);padding-inline-start:12px;color:#fff}
+.steps{margin:4px 0;padding-inline-start:22px;color:var(--muted)}
+.checks{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+label.check{display:flex;gap:8px;align-items:center;background:#121722;border:1px solid #252d40;border-radius:11px;padding:7px 9px;cursor:pointer;font-size:13px;line-height:1.5}
+label.check:has(input:checked){color:#b9f6ca;border-color:#2f7a45;background:#14251b}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);flex:0 0 auto}
+table{width:100%;border-collapse:collapse;background:rgba(23,27,37,.94);border-radius:16px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:10px;text-align:right;vertical-align:top}
+th{background:#222a3d;color:var(--yellow)}
+code{direction:ltr;unicode-bidi:embed;background:#0b0e14;border:1px solid var(--line);border-radius:7px;padding:1px 6px;font-family:Consolas,monospace}
+.callout{border:1px solid #66501c;background:#2b2110;border-radius:16px;padding:16px 18px}
+.callout.green{border-color:#27633a;background:#12261a}
+.nav{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.nav a{text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:999px;background:#151a26}
+footer{margin-top:50px;color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+@media(max-width:820px){.grid,.grid3,.episodes{grid-template-columns:1fr}.hero{padding:22px}.checks{grid-template-columns:1fr 1fr}table{font-size:13px}}
+@media(max-width:520px){.checks{grid-template-columns:1fr}.wrap{padding-inline:12px}}
+@media print{body{background:#fff;color:#111}.toolbar,.nav,button{display:none}.card,.episode,.hero{box-shadow:none;background:#fff;color:#111;border-color:#bbb}.muted,.steps{color:#333}.title,.hook{color:#111}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+  <div class="eyebrow">برنامه انتشار روزانه • ۳۰ روز • ۶۰ ویدیوی کوتاه</div>
+  <h1>پلن ۳۰ روزه دو کانال یوتیوب</h1>
+  <p><strong>Henry</strong> تکنولوژی، <strong>Otto</strong> دندان‌پزشک و <strong>Ava</strong> طراح‌اند. کانال اول با کمدی انیمیشنی بازدید می‌سازد؛ کانال دوم با تحول واقعی DIY و طراحی، مسیر ساعت تماشا و درآمد را می‌سازد.</p>
+  <div class="grid" style="margin-top:20px">
+    <div class="card"><span class="badge yellow">کانال ۱</span><strong>Three Brains, One Problem</strong><br><span class="muted">۳۰ قسمت انیمیشنی، هر قسمت ۳۰ تا ۶۰ ثانیه</span></div>
+    <div class="card"><span class="badge green">کانال ۲</span><strong>Tested by Design</strong><br><span class="muted">۳۰ تحول DIY و طراحی، هر قسمت ۳۰ تا ۶۰ ثانیه</span></div>
+  </div>
+  <nav class="nav">
+    <a href="#production">روش تولید کم‌هزینه</a>
+    <a href="#calendar">تقویم ۳۰ روزه</a>
+    <a href="#channel1">۳۰ قسمت انیمیشنی</a>
+    <a href="#channel2">۳۰ قسمت DIY</a>
+    <a href="#review">بازبینی و تصمیم</a>
+  </nav>
+</header>
+
+<section class="toolbar" aria-label="ابزار پیشرفت">
+  <strong>پیشرفت کل: <span id="overallText">۰٪</span></strong>
+  <div class="progressWrap" style="flex:1;min-width:160px"><div class="progressBar" id="overallBar"></div></div>
+  <input id="search" type="search" placeholder="جست‌وجوی قسمت…" aria-label="جست‌وجوی قسمت">
+  <select id="filter" aria-label="فیلتر قسمت‌ها">
+    <option value="all">همه قسمت‌ها</option>
+    <option value="todo">تمام‌نشده‌ها</option>
+    <option value="done">تمام‌شده‌ها</option>
+  </select>
+  <button id="exportBtn" type="button">خروجی پیشرفت</button>
+  <button id="importBtn" type="button">ورود پیشرفت</button>
+  <input id="importFile" type="file" accept="application/json" class="hidden">
+  <button id="resetBtn" type="button">پاک‌کردن تیک‌ها</button>
+</section>
+
+<div class="callout">
+  <strong>نکته مهم درباره تیک‌ها:</strong>
+  این فایل یک صفحه ثابت است و تیک‌ها با <code>localStorage</code> در همان مرورگر ذخیره می‌شوند. اگر روی GitHub Pages منتشر شود، هر نفر تیک‌های خودش را می‌بیند و تیک‌ها بین اعضای تیم خودکار همگام نمی‌شوند. برای همگام‌سازی تیمی باید بعداً یک بک‌اند کوچک، دیتابیس یا فضای تعاملی Muse به آن وصل شود. دکمه‌های خروجی و ورود پیشرفت برای انتقال دستی وضعیت بین دستگاه‌ها هستند.
+</div>
+
+<section id="production">
+<h2>کم‌هزینه‌ترین روش تولید</h2>
+<p>هدف این است که هزینه نرم‌افزار در ماه اول تقریباً صفر باشد و پول فقط برای چند وسیله واقعیِ لازم در پروژه‌های DIY خرج شود. گلوگاه اصلی پول نیست؛ زمان تولید روزانه است. پس هر دو کانال باید قالب، پس‌زمینه، صدا، زیرنویس و مراحل تکراری داشته باشند.</p>
+
+<div class="grid">
+<article class="card">
+<h3>کانال ۱: Remotion + کاراکتر SVG</h3>
+<p><strong>پیشنهاد اصلی: بله، Remotion با کد.</strong> برای تیم سه‌نفره شما، طبق صفحه مجوز Remotion، استفاده رایگان برای افراد و تیم‌های حداکثر سه‌نفره، حتی برای کار تجاری، مجاز است. رندر روی کامپیوتر خودتان هم هزینه ابری ندارد.</p>
+<ol>
+<li>Ava سه کاراکتر را به‌صورت SVG لایه‌ای طراحی می‌کند: بدن، سر، چشم، دهان، دست و چند حالت چهره.</li>
+<li>Henry یک قالب React/Remotion می‌سازد: صحنه، حرکت دوربین، لرزش، پرش، تغییر حالت چهره، متن و زیرنویس.</li>
+<li>برای هر قسمت فقط یک فایل داده نوشته می‌شود: دیالوگ‌ها، زمان‌بندی، پس‌زمینه، حرکت‌ها و پایان.</li>
+<li>صدای واقعی هر سه نفر با گوشی ضبط می‌شود؛ جمله‌ها کوتاه‌اند و هویت کانال از صدای خودتان ساخته می‌شود.</li>
+<li>رندر نهایی 1080×1920 با Remotion روی سیستم خودتان انجام می‌شود.</li>
+</ol>
+<p class="muted">مزیت: بعد از ساخت قالب، قسمت تازه بیشتر «نوشتن صحنه» است تا انیمیشن‌سازی از صفر. عیب: دو سه قسمت اول کندترند، چون ریگ کاراکتر و قالب باید ساخته شود.</p>
+</article>
+
+<article class="card">
+<h3>کانال ۲: گوشی + نور طبیعی + تدوین قالبی</h3>
+<ol>
+<li>فیلم‌برداری عمودی با گوشی، سه‌پایه ثابت و نور پنجره؛ قبل و بعد دقیقاً از یک زاویه.</li>
+<li>هر پروژه در پنج نما خلاصه می‌شود: مشکل، اندازه‌گیری، سه مرحله اجرا، نتیجه، نمای نزدیک.</li>
+<li>تدوین با DaVinci Resolve رایگان یا CapCut؛ فونت، رنگ، زیرنویس و صدای ثابت.</li>
+<li>Remotion فقط برای عنوان، شمارنده هزینه، تایمر و کارت پایان استفاده می‌شود تا ظاهر دو کانال هم‌خانواده بماند.</li>
+<li>در هر نوبت فیلم‌برداری، پنج یا شش تحول کوچک از یک اتاق ضبط می‌شود و در طول هفته منتشر می‌شود.</li>
+</ol>
+<p class="muted">برای پروژه‌ها اول از وسایل موجود خانه استفاده کنید. عنوان‌هایی مثل «با ۱۰ دلار» فقط وقتی استفاده شوند که هزینه واقعی همان باشد.</p>
+</article>
+</div>
+
+<h3>ابزار و هزینه تقریبی ماه اول</h3>
+<table>
+<thead><tr><th>بخش</th><th>انتخاب کم‌هزینه</th><th>هزینه</th><th>توضیح</th></tr></thead>
+<tbody>
+<tr><td>انیمیشن با کد</td><td>Remotion + React + SVG</td><td>۰</td><td>برای تیم حداکثر سه‌نفره رایگان؛ رندر محلی</td></tr>
+<tr><td>جایگزین متن‌باز</td><td>Motion Canvas یا Revideo</td><td>۰</td><td>اگر تیم بزرگ‌تر شد یا مجوز Remotion مناسب نبود</td></tr>
+<tr><td>طراحی کاراکتر و صحنه</td><td>Inkscape، Krita یا Figma</td><td>۰</td><td>خروجی SVG و PNG شفاف</td></tr>
+<tr><td>ضبط صدا</td><td>گوشی + Audacity</td><td>۰</td><td>اتاق ساکت و فاصله ثابت از گوشی</td></tr>
+<tr><td>زیرنویس</td><td>Whisper محلی + اصلاح دستی</td><td>۰</td><td>متن کوتاه انگلیسی، درشت و خوانا</td></tr>
+<tr><td>تدوین DIY</td><td>DaVinci Resolve یا CapCut</td><td>۰</td><td>قالب ثابت برای سرعت</td></tr>
+<tr><td>موسیقی و افکت</td><td>کتابخانه صوتی یوتیوب و منابع دارای مجوز روشن</td><td>۰</td><td>مجوز هر فایل قبل از انتشار بررسی شود</td></tr>
+<tr><td>رندر ابری اختیاری</td><td>Remotion Lambda</td><td>چند سنت برای هر ویدیو</td><td>فعلاً لازم نیست؛ فقط اگر رندر محلی کند شد</td></tr>
+<tr><td>وسایل DIY</td><td>وسایل موجود، دست‌دوم و اقلام ارزان</td><td>متغیر</td><td>برای هر قسمت سقف هزینه از قبل تعیین شود</td></tr>
+</tbody>
+</table>
+
+<div class="callout green" style="margin-top:16px">
+<strong>قانون سرعت:</strong> در هر قسمت انیمیشنی حداکثر یک پس‌زمینه یا وسیله تازه بسازید. در هر قسمت DIY حداکثر یک خرید تازه داشته باشید. اگر قسمتی به ساخت دارایی تازه زیادی نیاز دارد، آن را ساده‌تر کنید؛ انتشار روزانه با کیفیت ثابت بهتر از یک قسمت پرخرج و توقف تولید است.
+</div>
+</section>
+
+<section id="calendar">
+<h2>تقویم و ریتم تولید</h2>
+<div class="grid3">
+<article class="card"><span class="badge yellow">قبل از روز ۱</span><h3>هفته صفر: ساخت قالب</h3><p>ریگ Henry، Otto و Ava، چهار پس‌زمینه اصلی، قالب زیرنویس، صدای نمونه و هفت قسمت آماده برای هر کانال. انتشار را بدون ذخیره حداقل هفت قسمت شروع نکنید.</p></article>
+<article class="card"><span class="badge">روزهای ۱ تا ۷</span><h3>معرفی جهان کانال</h3><p>کاراکترها و وعده هر کانال معرفی می‌شوند. در پایان روز هفتم فقط خطاهای فنی و قلاب سه ثانیه اول اصلاح می‌شود.</p></article>
+<article class="card"><span class="badge">روزهای ۸ تا ۱۴</span><h3>تکرار قالب برنده</h3><p>موضوع قسمت‌هایی که retention و اشتراک‌گذاری بهتری داشته‌اند، با داستان تازه تکرار می‌شود؛ کپی مستقیم ممنوع.</p></article>
+<article class="card"><span class="badge">روزهای ۱۵ تا ۲۱</span><h3>آزمایش کنترل‌شده</h3><p>در هر کانال فقط یک متغیر عوض می‌شود: طول ویدیو، نوع قلاب یا زمان انتشار. بقیه قالب ثابت می‌ماند.</p></article>
+<article class="card"><span class="badge">روزهای ۲۲ تا ۳۰</span><h3>کال‌بک و جمع‌بندی</h3><p>شوخی‌ها و تحول‌های قبلی برمی‌گردند تا مخاطب ثابت حس آشنایی بگیرد. قسمت سی‌ام هر کانال جمع‌بندی و دعوت به انتخاب موضوع بعدی است.</p></article>
+<article class="card"><span class="badge green">ریتم هفتگی</span><h3>تولید دسته‌ای</h3><p>دو جلسه اسکریپت و صدا، دو جلسه انیمیشن، یک جلسه فیلم‌برداری DIY، یک جلسه تدوین و یک روز فقط بازبینی و زمان‌بندی انتشار.</p></article>
+</div>
+<p class="muted">این برنامه انتشار روزانه برای هر کانال است؛ یعنی روزی دو ویدیو. اگر ظرفیت واقعی تیم کمتر است، همین ۳۰ قسمت هر کانال را یک‌روزدرمیان منتشر کنید و برنامه را به ۶۰ روز بکشید. ترتیب قسمت‌ها عوض نمی‌شود.</p>
+</section>
+
+<section id="channel1">
+<h2>کانال ۱: Three Brains, One Problem</h2>
+<p class="muted">پیشرفت این کانال: <strong id="ch1Text">۰٪</strong></p>
+<div class="progressWrap"><div class="progressBar" id="ch1Bar"></div></div>
+<p>قالب هر قسمت: قلاب در دو ثانیه اول، سه حرکت داستانی، پایان غیرمنتظره و برگشت تصویری به فریم اول. دیالوگ کم، اغراق چهره زیاد و متن روی تصویر حداکثر پنج کلمه در هر نما.</p>
+<div id="episodes1" class="episodes"></div>
+</section>
+
+<section id="channel2">
+<h2>کانال ۲: Tested by Design</h2>
+<p class="muted">پیشرفت این کانال: <strong id="ch2Text">۰٪</strong></p>
+<div class="progressWrap"><div class="progressBar" id="ch2Bar"></div></div>
+<p>قالب هر قسمت: مشکل یا نتیجه در فریم اول، اندازه‌گیری سریع، سه مرحله اجرا، قبل/بعد از همان زاویه و یک نکته صادقانه درباره هزینه یا محدودیت. پروژه‌ها اجاره‌ای و بدون تخریب طراحی شده‌اند.</p>
+<div id="episodes2" class="episodes"></div>
+</section>
+
+<section id="review">
+<h2>بازبینی و تصمیم بعد از ۳۰ روز</h2>
+<div class="grid">
+<article class="card">
+<h3>در روزهای ۷، ۱۴، ۲۱ و ۳۰ ثبت کنید</h3>
+<ul>
+<li>میانه بازدید هر کانال، نه فقط بهترین ویدیو</li>
+<li>درصد تماشای میانگین و نقطه افت مخاطب</li>
+<li>اشتراک‌گذاری و سابسکرایب به‌ازای هر هزار بازدید</li>
+<li>زمان واقعی تولید هر قسمت و هزینه مستقیم آن</li>
+<li>سه موضوعی که باید با داستان تازه تکرار شوند</li>
+</ul>
+</article>
+<article class="card">
+<h3>قانون ادامه</h3>
+<p>کانالی که هم مخاطب و هم سرعت تولید بهتری دارد، در ماه دوم سهم بیشتری می‌گیرد. بهترین تحول‌های DIY به ویدیوی بلند تبدیل می‌شوند. بهترین قسمت‌های انیمیشنی هم می‌توانند بعداً نسخه بلندِ داستانی بگیرند، نه فقط چسباندن چند شورتز به هم.</p>
+<p class="muted">هیچ قسمت را فقط به دلیل بازدید کم روز اول حذف نکنید؛ تصمیم با میانه عملکرد و روند چند قسمت گرفته می‌شود.</p>
+</article>
+</div>
+</section>
+
+<footer>
+ساخته‌شده برای Henry، Otto و Ava • برنامه ۳۰ روزه دو کانال یوتیوب • تیک‌ها در مرورگر همین دستگاه ذخیره می‌شوند.
+</footer>
+</main>
+
+<noscript><p style="padding:20px">برای دیدن قسمت‌ها و تیک‌زدن مراحل، JavaScript مرورگر باید فعال باشد.</p></noscript>
+<script>
+const stages1=["اسکریپت و استوری‌بورد","ضبط صدا","انیمیشن Remotion","زیرنویس و صداگذاری","بازبینی نهایی","انتشار"];
+const stages2=["ایده و وسایل","فیلم قبل","اجرای تحول","فیلم بعد و تدوین","بازبینی نهایی","انتشار"];
+
+const channel1=[
+{d:1,t:"The Designer Fixed Our Tiny Room",dur:"۴۰ ثانیه",hook:"Ava اتاق را بزرگ می‌کند، اما تخت Henry ناپدید می‌شود.",beats:["اتاق آن‌قدر تنگ است که هر سه نفر هم‌زمان نمی‌چرخند.","Ava سه وسیله را جابه‌جا می‌کند و فضا ناگهان باز می‌شود.","Henry می‌پرسد تختش کجاست؛ تخت از سقف پایین می‌آید."],asset:"پس‌زمینه اتاق کوچک"},
+{d:2,t:"The Dentist Saw the Candy First",dur:"۳۵ ثانیه",hook:"Otto قبل از خوردن آب‌نبات، آینده دندان Henry را نشان می‌دهد.",beats:["Henry آب‌نبات غول‌پیکر را بالا می‌گیرد.","Otto با ذره‌بین، دندان آینده را مثل فیلم ترسناک نشان می‌دهد.","Henry آب‌نبات را به Otto می‌دهد و Otto خودش وسوسه می‌شود."],asset:"آب‌نبات و دندان بزرگ"},
+{d:3,t:"AI Designed Our Apartment",dur:"۴۵ ثانیه",hook:"خانه ساخته AI زیباست، ولی درِ آشپزخانه پشت مبل است.",beats:["Henry طرح AI را با افتخار نشان می‌دهد.","Ava و Otto برای رسیدن به آشپزخانه از روی مبل رد می‌شوند.","Ava یک خط روی نقشه می‌کشد و در، خودش جابه‌جا می‌شود."],asset:"نقشه خانه و مبل"},
+{d:4,t:"Phone Battery: 1%",dur:"۳۰ ثانیه",hook:"شارژ گوشی Henry یک درصد است و Otto منتظر اوست.",beats:["Henry دنبال شارژر در کل خانه می‌دود.","هر وسیله‌ای شبیه شارژر است، جز خود شارژر.","گوشی خاموش می‌شود و Otto از پشت در می‌گوید خودش آمده است."],asset:"گوشی و شمارنده شارژ"},
+{d:5,t:"The Chair Everyone Hates",dur:"۴۰ ثانیه",hook:"صندلی جدید Ava زیباست؛ هیچ‌کس نمی‌تواند رویش بنشیند.",beats:["Ava صندلی مجسمه‌مانند را معرفی می‌کند.","Henry و Otto با ژست‌های عجیب روی آن می‌نشینند.","در پایان خود Ava هم روی زمین می‌نشیند."],asset:"صندلی عجیب"},
+{d:6,t:"Brushing Teeth in 2050",dur:"۴۵ ثانیه",hook:"مسواک آینده برای هر دندان یک گزارش جدا می‌خواهد.",beats:["مسواک هوشمند شروع به دستور دادن می‌کند.","Otto با مسواک معمولی در چند ثانیه کار را تمام می‌کند.","مسواک هوشمند از Otto درخواست به‌روزرسانی می‌کند."],asset:"حمام و مسواک رباتیک"},
+{d:7,t:"Our House Has One Button",dur:"۴۰ ثانیه",hook:"یک دکمه همه‌چیز خانه را کنترل می‌کند و Henry آن را اشتباه می‌زند.",beats:["Henry سیستم تک‌دکمه‌ای را معرفی می‌کند.","نور، پرده و موسیقی هم‌زمان قاطی می‌شوند.","Ava دکمه را با برچسب «دست نزن» می‌پوشاند."],asset:"دکمه بزرگ خانه"},
+{d:8,t:"What Your Teeth Say About You",dur:"۴۵ ثانیه",hook:"دندان‌های Otto از عادت‌های صاحبشان شکایت می‌کنند.",beats:["سه دندان شخصیت جدا پیدا می‌کنند.","یکی از قهوه، یکی از شیرینی و یکی از مسواک دیرهنگام می‌گوید.","Otto قول می‌دهد بهتر شود و دندان‌ها برایش دست می‌زنند."],asset:"سه دندان سخنگو"},
+{d:9,t:"Three Ways to Fix a Door",dur:"۵۰ ثانیه",hook:"در گیر کرده و هر سه نفر یک راه‌حل نامتناسب دارند.",beats:["Henry اپلیکیشن در را ری‌استارت می‌کند.","Otto در را مثل دندان معاینه می‌کند.","Ava دستگیره را می‌چرخاند و در باز می‌شود."],asset:"در و دستگیره"},
+{d:10,t:"Our Worst Inventions",dur:"۵۵ ثانیه",hook:"سه اختراع، سه فاجعه در کمتر از یک دقیقه.",beats:["چترِ داخل خانه Henry همه را خیس می‌کند.","آینه دندان Otto فقط لبخند را بزرگ نشان می‌دهد.","قفسه نامرئی Ava وسایل را نامرئی هم می‌کند."],asset:"سه وسیله ساده"},
+{d:11,t:"The Smart Fridge Judges Us",dur:"۴۵ ثانیه",hook:"یخچال هوشمند انتخاب غذایی هر سه نفر را قضاوت می‌کند.",beats:["Henry نوشابه برمی‌دارد و یخچال آه می‌کشد.","Otto سبزی برمی‌دارد و تشویق می‌شود.","Ava کیک را داخل جعبه سبزی پنهان می‌کند."],asset:"یخچال و مواد غذایی"},
+{d:12,t:"We Tried to Sleep in a Tiny Room",dur:"۴۵ ثانیه",hook:"سه تخت در یک اتاق کوچک جا نمی‌شوند؛ Ava نقشه می‌کشد.",beats:["تخت‌ها مثل پازل روی هم می‌افتند.","هر نفر با یک صدای عجیب بیدار می‌شود.","صبح هر سه نفر روی یک مبل خوابیده‌اند."],asset:"اتاق و سه تخت"},
+{d:13,t:"Otto Hears a Toothache",dur:"۴۰ ثانیه",hook:"یک دندان کوچک از داخل دهان Henry کمک می‌خواهد.",beats:["دندان با صدای ریز Otto را صدا می‌زند.","Henry فکر می‌کند گوشی‌اش زنگ می‌خورد.","Otto دندان را پیدا می‌کند و قرار معاینه می‌گذارد."],asset:"نمای نزدیک دهان"},
+{d:14,t:"The Sugar Race",dur:"۳۵ ثانیه",hook:"شکر و مسواک برای رسیدن به دندان مسابقه می‌دهند.",beats:["شکر با سرعت وارد صحنه می‌شود.","مسواک و نخ دندان راه را می‌بندند.","دندان مدال را به نخ دندان می‌دهد."],asset:"دندان، شکر و مسواک"},
+{d:15,t:"Henry and the Smart Alarm",dur:"۴۰ ثانیه",hook:"ساعت هوشمند Henry قبل از خودش بیدار می‌شود و خانه را بیدار می‌کند.",beats:["زنگ در تاریکی شروع می‌شود.","Otto و Ava با بالش وارد اتاق Henry می‌شوند.","Henry ساعت را برای فردا روی حالت سکوت می‌گذارد، اما ساعت اعتراض می‌کند."],asset:"اتاق خواب و ساعت"},
+{d:16,t:"The Wi-Fi Went Down",dur:"۴۵ ثانیه",hook:"اینترنت قطع می‌شود و هر سه نفر رفتار عجیبی پیدا می‌کنند.",beats:["Henry روتر را مثل بیمار احیا می‌کند.","Ava کتاب و Otto بازی رومیزی می‌آورد.","اینترنت برمی‌گردد، اما هر سه نفر بازی را ادامه می‌دهند."],asset:"روتر و بازی رومیزی"},
+{d:17,t:"Robot Vacuum vs Otto",dur:"۳۵ ثانیه",hook:"جارو رباتیک کفش Otto را هدف گرفته است.",beats:["جارو دنبال کفش حرکت می‌کند.","Otto روی مبل پناه می‌گیرد.","Ava برای جارو یک خانه کوچک طراحی می‌کند."],asset:"جارو رباتیک"},
+{d:18,t:"Ava Redesigns Henry Desk",dur:"۴۵ ثانیه",hook:"میز Henry شبیه کابین خلبان است؛ Ava آن را خلوت می‌کند.",beats:["کابل‌ها و وسایل روی میز کوه ساخته‌اند.","Ava فقط سه وسیله را نگه می‌دارد.","Henry وسیله چهارم را یواشکی برمی‌گرداند."],asset:"میز و کابل‌ها"},
+{d:19,t:"The Selfie Light Disaster",dur:"۴۰ ثانیه",hook:"نور سلفی Henry آن‌قدر قوی است که Otto و Ava ناپدید می‌شوند.",beats:["Henry نور را زیاد می‌کند.","صورت‌ها سفید و بی‌جزئیات می‌شوند.","Ava نور را کم می‌کند و عکس واقعی گرفته می‌شود."],asset:"رینگ‌لایت و گوشی"},
+{d:20,t:"The Elevator With Too Many Buttons",dur:"۴۵ ثانیه",hook:"آسانسور ساختمان صد دکمه دارد و هیچ‌کدام معلوم نیست.",beats:["هر نفر یک دکمه متفاوت می‌زند.","آسانسور بین طبقه‌ها مکث‌های عجیب می‌کند.","Ava روی دکمه درست برچسب بزرگ می‌چسباند."],asset:"آسانسور"},
+{d:21,t:"Henry Updates the House",dur:"۵۰ ثانیه",hook:"به‌روزرسانی خانه روی ۹۹ درصد گیر می‌کند.",beats:["درها و نورها در حالت بارگذاری می‌مانند.","Otto و Ava با وسایل ساده خانه را اداره می‌کنند.","به‌روزرسانی تمام می‌شود و فقط رنگ دکمه عوض شده است."],asset:"نوار پیشرفت خانه"},
+{d:22,t:"One Suitcase for Three People",dur:"۵۰ ثانیه",hook:"Ava باید وسایل سه نفر را در یک چمدان جا دهد.",beats:["Henry وسایل الکترونیکی و Otto وسایل دندان می‌آورد.","Ava همه را مثل پازل می‌چیند.","در پایان جایی برای لباس خود Ava نمی‌ماند."],asset:"چمدان و وسایل سفر"},
+{d:23,t:"Otto at the Candy Store",dur:"۴۰ ثانیه",hook:"Otto وارد مغازه آب‌نبات می‌شود و همه دندان‌ها ساکت می‌شوند.",beats:["دندان‌های تزئینی مغازه به Otto نگاه می‌کنند.","Otto فقط یک آب‌نبات بدون قند انتخاب می‌کند.","Henry و Ava سبدهای پرشان را پنهان می‌کنند."],asset:"مغازه آب‌نبات"},
+{d:24,t:"The Tiny Bathroom Queue",dur:"۴۰ ثانیه",hook:"هر سه نفر هم‌زمان به حمام کوچک نیاز دارند.",beats:["صف جلوی در شکل می‌گیرد.","Henry تایمر هوشمند نصب می‌کند.","Ava آینه دوم می‌گذارد و صف نصف می‌شود."],asset:"حمام کوچک"},
+{d:25,t:"The Voice Assistant Mishears Us",dur:"۴۵ ثانیه",hook:"دستیار صوتی هر دستور را برعکس اجرا می‌کند.",beats:["Ava نور گرم می‌خواهد و نور آبی می‌شود.","Otto موسیقی آرام می‌خواهد و آهنگ تند پخش می‌شود.","Henry دستور می‌دهد هیچ کاری نکند و خانه بالاخره آرام می‌شود."],asset:"بلندگوی هوشمند"},
+{d:26,t:"Ava Paints the Room",dur:"۴۵ ثانیه",hook:"رنگ تازه اتاق، حال هر سه نفر را عوض می‌کند.",beats:["دیوار آبی همه را خواب‌آلود می‌کند.","دیوار زرد همه را پرهیجان می‌کند.","Ava یک دیوار را خنثی و یک گوشه را رنگی می‌کند."],asset:"اتاق و سطل رنگ"},
+{d:27,t:"Otto Dream Tooth",dur:"۴۵ ثانیه",hook:"Otto خواب می‌بیند یک دندان غول‌پیکر دنبالش می‌کند.",beats:["دندان در خواب Otto را صدا می‌زند.","Otto برایش مسواک غول‌پیکر می‌آورد.","از خواب بیدار می‌شود و Henry با بالش دندان‌شکل کنارش است."],asset:"فضای خواب و دندان غول‌پیکر"},
+{d:28,t:"The Chair Returns",dur:"۴۰ ثانیه",hook:"صندلی منفور قسمت پنجم برگشته و این بار مهمان دارد.",beats:["Ava صندلی را با روکش تازه نشان می‌دهد.","Henry و Otto هنوز از آن می‌ترسند.","صندلی به قفسه گیاه تبدیل می‌شود و همه راضی‌اند."],asset:"صندلی قسمت پنجم"},
+{d:29,t:"We Built a Fort Indoors",dur:"۵۰ ثانیه",hook:"قطع برق، خانه را به قلعه بالشی تبدیل می‌کند.",beats:["هر نفر یک بخش قلعه را طراحی می‌کند.","Otto قانون ورود با مسواک را می‌گذارد.","برق برمی‌گردد، اما هیچ‌کس قلعه را ترک نمی‌کند."],asset:"قلعه بالشی"},
+{d:30,t:"One Problem, Three Brains",dur:"۶۰ ثانیه",hook:"آخرین مشکل ماه هر سه نفر را مجبور می‌کند با هم حلش کنند.",beats:["چراغ اصلی خانه خاموش می‌شود.","Henry علت، Ava مسیر و Otto آرامش گروه را مدیریت می‌کند.","نور برمی‌گردد و از مخاطب می‌پرسند مشکل بعدی چه باشد."],asset:"خانه و کال‌بک قسمت‌های قبلی"}
+];
+
+const channel2=[
+{d:1,t:"This Tiny Room Feels Twice as Big Now",dur:"۵۰ ثانیه",hook:"قبل و بعد اتاق در فریم اول کنار هم دیده می‌شود.",beats:["مبلمان بلند از مسیر دید پنجره کنار می‌رود.","قالی و نور، مرکز اتاق را مشخص می‌کند.","همان زاویه اول برای مقایسه نهایی تکرار می‌شود."],asset:"هزینه: صفر تا کم"},
+{d:2,t:"Designer Fixes a Messy Desk Setup",dur:"۴۵ ثانیه",hook:"میز شلوغ در سه حرکت خلوت می‌شود.",beats:["وسایل روزانه از وسایل گاه‌به‌گاه جدا می‌شوند.","مانیتور و نور در ارتفاع درست قرار می‌گیرند.","فقط سه وسیله روی سطح میز می‌ماند."],asset:"هزینه: صفر تا کم"},
+{d:3,t:"3 Cable Messes, 3 Fixes",dur:"۴۵ ثانیه",hook:"سه گره کابل، سه راه‌حل بدون سوراخ‌کاری.",beats:["کابل‌ها برچسب می‌خورند.","مسیر پشت میز با بست جداشدنی ساخته می‌شود.","شارژر اضافه داخل جعبه تهویه‌دار پنهان می‌شود."],asset:"بست و برچسب کابل"},
+{d:4,t:"Bad Chair, Better Posture",dur:"۴۰ ثانیه",hook:"یک بالش و زیرپایی ساده، نشستن را عوض می‌کند.",beats:["ارتفاع صندلی و جای پا نشان داده می‌شود.","بالش کمری و زیرپایی اضافه می‌شود.","نمای جانبی قبل و بعد مقایسه می‌شود."],asset:"بالش و جعبه محکم"},
+{d:5,t:"One Shelf, Five Uses",dur:"۵۰ ثانیه",hook:"یک قفسه کوچک در پنج نقش متفاوت دیده می‌شود.",beats:["قفسه کنار تخت و میز قرار می‌گیرد.","برای کتاب، گیاه و وسایل ورودی استفاده می‌شود.","بهترین جای آن با دلیل انتخاب می‌شود."],asset:"قفسه موجود خانه"},
+{d:6,t:"The Entryway Drop Zone",dur:"۴۵ ثانیه",hook:"کلید و کیف دیگر روی زمین نمی‌افتند.",beats:["یک سینی و قلاب جداشدنی نصب می‌شود.","جای ثابت کلید، کیف و عینک مشخص می‌شود.","ورود واقعی به خانه در نمای پایانی دیده می‌شود."],asset:"سینی و قلاب جداشدنی"},
+{d:7,t:"Small Bathroom, Big Storage Tricks",dur:"۵۰ ثانیه",hook:"حمام کوچک بدون کابینت تازه مرتب می‌شود.",beats:["وسایل روزانه از ذخیره جدا می‌شوند.","فضای عمودی کنار آینه استفاده می‌شود.","سطوح خالی و قابل تمیزکردن می‌مانند."],asset:"سبد و قلاب جداشدنی"},
+{d:8,t:"Storage Ideas, Measured by Space Saved",dur:"۵۵ ثانیه",hook:"سه راه‌حل با متر اندازه‌گیری و مقایسه می‌شوند.",beats:["فضای اشغال‌شده قبل اندازه‌گیری می‌شود.","جعبه، قفسه عمودی و کیسه فشرده آزمایش می‌شوند.","برنده بر اساس سانتی‌متر آزادشده معرفی می‌شود."],asset:"متر و جعبه‌های موجود"},
+{d:9,t:"We Fixed the Ugliest Corner",dur:"۵۰ ثانیه",hook:"بدترین گوشه خانه به نقطه مورد علاقه تبدیل می‌شود.",beats:["وسایل بی‌جا حذف می‌شوند.","نور و یک بافت گرم اضافه می‌شود.","قبل و بعد با حرکت دوربین یکسان نشان داده می‌شود."],asset:"چراغ و گیاه موجود"},
+{d:10,t:"A Dark Corner Gets a Second Life",dur:"۴۵ ثانیه",hook:"گوشه تاریک فقط با جای درست نور زنده می‌شود.",beats:["نور سقفی خاموش و مشکل نشان داده می‌شود.","چراغ در ارتفاع چشم قرار می‌گیرد.","سایه‌ها و رنگ دیوار مقایسه می‌شوند."],asset:"چراغ رومیزی موجود"},
+{d:11,t:"The Shoe Pile Problem",dur:"۴۰ ثانیه",hook:"کوه کفش ورودی در یک ردیف باریک جا می‌شود.",beats:["کفش‌های روزانه از بقیه جدا می‌شوند.","جاکفشی باریک یا سینی لبه‌دار استفاده می‌شود.","مسیر ورود کاملاً باز می‌شود."],asset:"سینی یا جاکفشی باریک"},
+{d:12,t:"Rental Kitchen Fix, No Drilling",dur:"۵۵ ثانیه",hook:"آشپزخانه اجاره‌ای بدون حتی یک سوراخ مرتب می‌شود.",beats:["وسایل پرمصرف نزدیک محل استفاده قرار می‌گیرند.","ریل یا قلاب جداشدنی فضای عمودی می‌سازد.","سطح کار در پایان کاملاً خالی دیده می‌شود."],asset:"قلاب و سبد جداشدنی"},
+{d:13,t:"A Bedside Table From a Crate",dur:"۵۰ ثانیه",hook:"یک جعبه ساده به میز کنار تخت تبدیل می‌شود.",beats:["جعبه تمیز و لبه‌هایش نرم می‌شود.","داخل آن برای کتاب و شارژر تقسیم می‌شود.","نمای شب با چراغ و لیوان آب تمام می‌شود."],asset:"جعبه چوبی یا پلاستیکی"},
+{d:14,t:"The Closet Space You Are Not Using",dur:"۵۰ ثانیه",hook:"فضای بالای لباس‌ها به انبار دوم تبدیل می‌شود.",beats:["ارتفاع خالی کمد اندازه‌گیری می‌شود.","جعبه‌های هم‌اندازه و برچسب‌دار چیده می‌شوند.","لباس‌های فصلی از روزانه جدا می‌شوند."],asset:"جعبه‌های هم‌اندازه"},
+{d:15,t:"Under-Sink Chaos, Fixed",dur:"۴۵ ثانیه",hook:"زیر سینک از انبار گمشده به دو طبقه قابل دیدن تبدیل می‌شود.",beats:["همه وسایل بیرون و دسته‌بندی می‌شوند.","سبد کشویی یا دو سبد باریک قرار می‌گیرد.","مواد شوینده دور از وسایل شخصی می‌مانند."],asset:"دو سبد باریک"},
+{d:16,t:"A Better Video Call Background",dur:"۴۵ ثانیه",hook:"پس‌زمینه تماس کاری در سه حرکت حرفه‌ای می‌شود.",beats:["نور روبه‌روی صورت قرار می‌گیرد.","یک گیاه و قاب، عمق می‌سازد.","نمای دوربین قبل و بعد مقایسه می‌شود."],asset:"گیاه و قاب موجود"},
+{d:17,t:"The Reading Nook Challenge",dur:"۵۰ ثانیه",hook:"یک گوشه خالی به جای مطالعه تبدیل می‌شود.",beats:["صندلی رو به نور چرخانده می‌شود.","میز کوچک و چراغ در دسترس قرار می‌گیرد.","کتاب و پتوی سبک صحنه را کامل می‌کند."],asset:"صندلی و چراغ موجود"},
+{d:18,t:"Tiny Balcony Herb Corner",dur:"۵۰ ثانیه",hook:"بالکن کوچک صاحب یک گوشه سبز می‌شود.",beats:["گلدان‌ها روی سطح عمودی چیده می‌شوند.","آبیاری و نور هر گیاه بررسی می‌شود.","نمای صبحانه کنار گیاه‌ها پایان ویدیو است."],asset:"گلدان و گیاه ارزان"},
+{d:19,t:"Laundry Corner, Finally Calm",dur:"۴۵ ثانیه",hook:"لباس‌های منتظر شست‌وشو دیگر روی صندلی نیستند.",beats:["سبدها بر اساس رنگ یا نوع جدا می‌شوند.","جای شوینده و کیسه لباس مشخص می‌شود.","مسیر رفت‌وآمد باز می‌ماند."],asset:"سبدهای موجود"},
+{d:20,t:"Drawer Dividers From Cardboard",dur:"۴۵ ثانیه",hook:"کارتن دورریختنی کشو را نجات می‌دهد.",beats:["داخل کشو اندازه‌گیری می‌شود.","تقسیم‌کننده‌ها بریده و پوشانده می‌شوند.","وسایل در خانه‌های ثابت قرار می‌گیرند."],asset:"کارتن و کاغذ رنگی"},
+{d:21,t:"The Hallway Mirror Trick",dur:"۴۰ ثانیه",hook:"آینه و نور، راهروی باریک را روشن‌تر نشان می‌دهند.",beats:["آینه روبه‌روی منبع نور قرار می‌گیرد.","وسایل اضافی کف راهرو حذف می‌شوند.","حرکت دوربین قبل و بعد تکرار می‌شود."],asset:"آینه موجود"},
+{d:22,t:"A Charging Station Without Cable Soup",dur:"۵۰ ثانیه",hook:"همه شارژرها در یک جعبه مرتب جمع می‌شوند.",beats:["شارژرها برچسب و مسیر جدا پیدا می‌کنند.","تهویه و دسترسی به دوشاخه حفظ می‌شود.","فقط سر کابل‌های لازم بیرون می‌ماند."],asset:"جعبه دارای تهویه"},
+{d:23,t:"Fridge Door, Organized by Use",dur:"۴۵ ثانیه",hook:"در یخچال بر اساس عادت روزانه چیده می‌شود.",beats:["مواد پرمصرف در دسترس‌ترین طبقه قرار می‌گیرند.","تاریخ‌ها بررسی و موارد قدیمی جدا می‌شوند.","چیدمان نهایی با نمای نزدیک نشان داده می‌شود."],asset:"هزینه: صفر"},
+{d:24,t:"Tiny Dining Table, Three Modes",dur:"۵۵ ثانیه",hook:"یک میز کوچک برای کار، غذا و مهمان تنظیم می‌شود.",beats:["حالت کار با لپ‌تاپ و نور ساخته می‌شود.","با حذف دو وسیله به میز غذا تبدیل می‌شود.","چیدمان مهمان و فضای نشستن نشان داده می‌شود."],asset:"میز و وسایل موجود"},
+{d:25,t:"Renter-Friendly Gallery Wall",dur:"۵۰ ثانیه",hook:"دیوار خالی بدون میخ صاحب گالری می‌شود.",beats:["چیدمان اول روی زمین آزمایش می‌شود.","قاب‌ها با نوار جداشدنی مناسب نصب می‌شوند.","فاصله‌ها با متر یکسان می‌شوند."],asset:"قاب و نوار جداشدنی"},
+{d:26,t:"Towel Storage Without a Cabinet",dur:"۴۰ ثانیه",hook:"حوله‌ها از پشت در به یک ردیف مرتب می‌رسند.",beats:["حوله‌های روزانه و مهمان جدا می‌شوند.","سبد یا نردبان باریک استفاده می‌شود.","حمام در نمای پایانی خلوت دیده می‌شود."],asset:"سبد یا نردبان باریک"},
+{d:27,t:"Monitor Height, Fixed With Books",dur:"۴۰ ثانیه",hook:"چند کتاب، ارتفاع مانیتور را درست می‌کند.",beats:["خط دید قبل نشان داده می‌شود.","مانیتور با پایه موقت بالا می‌رود.","گردن و شانه در نمای جانبی مقایسه می‌شوند."],asset:"کتاب یا پایه موجود"},
+{d:28,t:"Guest-Ready Sofa Corner",dur:"۵۰ ثانیه",hook:"گوشه مبل در پنج دقیقه آماده مهمان می‌شود.",beats:["وسایل شخصی جمع می‌شود.","نور، کوسن و میز جانبی تنظیم می‌شود.","سینی پذیرایی صحنه را کامل می‌کند."],asset:"وسایل موجود خانه"},
+{d:29,t:"The Five-Minute Room Reset",dur:"۵۵ ثانیه",hook:"تایمر شروع می‌شود و اتاق در پنج دقیقه برمی‌گردد.",beats:["زباله و ظروف اول خارج می‌شوند.","هر وسیله به خانه ثابت خودش می‌رود.","نمای نهایی قبل از پایان تایمر گرفته می‌شود."],asset:"تایمر و سبد جمع‌آوری"},
+{d:30,t:"30 Days Later: What Still Works?",dur:"۶۰ ثانیه",hook:"بهترین تحول ماه بعد از استفاده واقعی دوباره بررسی می‌شود.",beats:["سه تحول محبوب دوباره از همان زاویه دیده می‌شوند.","آنچه خراب یا نامناسب شده صادقانه گفته می‌شود.","مخاطب برای پروژه ماه بعد رأی می‌دهد."],asset:"فیلم‌های قبل و بعد ماه"}
+];
+
+const storageKey="youtube-30-day-plan-v1";
+let state={};
+try{state=JSON.parse(localStorage.getItem(storageKey)||"{}")}catch(e){state={}}
+
+function faNum(n){return Number(n).toLocaleString("fa-IR")}
+function save(){localStorage.setItem(storageKey,JSON.stringify(state));updateProgress()}
+function episodeHTML(ep,channel,stages){
+  const checks=stages.map((stage,i)=>{
+    const id=`ch${channel}-d${ep.d}-s${i}`;
+    return `<label class="check"><input type="checkbox" data-id="${id}" ${state[id]?"checked":""}><span>${stage}</span></label>`;
+  }).join("");
+  const beats=ep.beats.map(b=>`<li>${b}</li>`).join("");
+  return `<article class="episode" data-channel="${channel}" data-search="${ep.t.toLowerCase()} ${ep.hook}">
+    <div class="epTop"><div class="day">روز ${faNum(ep.d)}</div><span class="badge ${channel===1?"yellow":"green"}">${ep.dur}</span></div>
+    <div class="title" dir="ltr">${ep.t}</div>
+    <div class="hook"><strong>قلاب:</strong> ${ep.hook}</div>
+    <ol class="steps">${beats}</ol>
+    <div class="meta"><span class="badge">${channel===1?"دارایی لازم":"هزینه و وسایل"}: ${ep.asset}</span></div>
+    <div class="checks">${checks}</div>
+  </article>`;
+}
+document.getElementById("episodes1").innerHTML=channel1.map(ep=>episodeHTML(ep,1,stages1)).join("");
+document.getElementById("episodes2").innerHTML=channel2.map(ep=>episodeHTML(ep,2,stages2)).join("");
+
+function channelProgress(channel){
+  const boxes=[...document.querySelectorAll(`.episode[data-channel="${channel}"] input[type=checkbox]`)];
+  const done=boxes.filter(b=>b.checked).length;
+  return boxes.length?Math.round(done/boxes.length*100):0;
+}
+function updateProgress(){
+  const all=[...document.querySelectorAll(".episode input[type=checkbox]")];
+  const done=all.filter(b=>b.checked).length;
+  const overall=all.length?Math.round(done/all.length*100):0;
+  document.getElementById("overallText").textContent=faNum(overall)+"٪";
+  document.getElementById("overallBar").style.width=overall+"%";
+  [1,2].forEach(ch=>{
+    const p=channelProgress(ch);
+    document.getElementById("ch"+ch+"Text").textContent=faNum(p)+"٪";
+    document.getElementById("ch"+ch+"Bar").style.width=p+"%";
+  });
+  document.querySelectorAll(".episode").forEach(card=>{
+    const boxes=[...card.querySelectorAll("input[type=checkbox]")];
+    card.classList.toggle("done",boxes.every(b=>b.checked));
+  });
+  applyFilter();
+}
+function applyFilter(){
+  const q=document.getElementById("search").value.trim().toLowerCase();
+  const mode=document.getElementById("filter").value;
+  document.querySelectorAll(".episode").forEach(card=>{
+    const boxes=[...card.querySelectorAll("input[type=checkbox]")];
+    const done=boxes.every(b=>b.checked);
+    const matchesText=!q||card.dataset.search.toLowerCase().includes(q);
+    const matchesMode=mode==="all"||(mode==="done"&&done)||(mode==="todo"&&!done);
+    card.classList.toggle("hidden",!(matchesText&&matchesMode));
+  });
+}
+document.addEventListener("change",e=>{
+  if(e.target.matches(".episode input[type=checkbox]")){
+    state[e.target.dataset.id]=e.target.checked;
+    if(!e.target.checked)delete state[e.target.dataset.id];
+    save();
+  }
+});
+document.getElementById("search").addEventListener("input",applyFilter);
+document.getElementById("filter").addEventListener("change",applyFilter);
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  if(confirm("همه تیک‌های پیشرفت پاک شوند؟")){
+    state={};localStorage.removeItem(storageKey);
+    document.querySelectorAll(".episode input[type=checkbox]").forEach(b=>b.checked=false);
+    updateProgress();
+  }
+});
+document.getElementById("exportBtn").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="youtube-30-day-progress.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+const importFile=document.getElementById("importFile");
+document.getElementById("importBtn").addEventListener("click",()=>importFile.click());
+importFile.addEventListener("change",async()=>{
+  const file=importFile.files[0];if(!file)return;
+  try{
+    const imported=JSON.parse(await file.text());
+    if(!imported||typeof imported!=="object"||Array.isArray(imported))throw new Error("invalid");
+    state=imported;
+    document.querySelectorAll(".episode input[type=checkbox]").forEach(b=>b.checked=!!state[b.dataset.id]);
+    save();
+    alert("پیشرفت وارد شد.");
+  }catch(e){alert("فایل پیشرفت معتبر نیست.")}
+  importFile.value="";
+});
+updateProgress();
+</script>
+</body>
+</html>
